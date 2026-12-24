@@ -10,8 +10,7 @@ def main():
     tok = Tokenizer(models.BPE(unk_token="<unk>"))
     tok.pre_tokenizer = pre_tokenizers.ByteLevel(add_prefix_space=False)
     tok.decoder = decoders.ByteLevel()
-    trainer = trainers.BpeTrainer(vocab_size=8000, special_tokens=["<unk>", "<end>"],
-                                  initial_alphabet=pre_tokenizers.ByteLevel.alphabet())
+    trainer = trainers.BpeTrainer(vocab_size=8000, special_tokens=["<unk>", "<end>"],initial_alphabet=pre_tokenizers.ByteLevel.alphabet())
     tok.train_from_iterator(ds["train"][:200_000]["text"], trainer)
     tok.save(str(DATA / "tokenizer.json"))
     end = tok.token_to_id("<end>")
